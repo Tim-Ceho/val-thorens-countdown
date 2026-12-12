@@ -4,11 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Val Thorens countdown</title>
-<meta name="claude:search" content="A live countdown page for a boys' ski trip to Val Thorens, France, leaving 16 January 2027 at 06:00. It shows days, hours, minutes and seconds ticking down, a chairlift cabin that climbs as departure gets closer, and a trip ticket with resort facts. Retro ski-lodge poster look with a striped sun and layered mountains. Also known as a ski holiday timer or trip countdown.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Live countdown to the boys' ski trip to Val Thorens, France. Leaving Sat 16 Jan 2027, 06:00 CET.">
+<meta name="theme-color" content="#f2c14e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Val Thorens">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Val Thorens countdown">
+<meta property="og:title" content="Val Thorens countdown">
+<meta property="og:description" content="Boys' ski trip. Leaving Sat 16 Jan 2027, 06:00. Live countdown.">
+<meta property="og:url" content="https://tim-ceho.github.io/val-thorens-countdown/">
+<meta property="og:image" content="https://tim-ceho.github.io/val-thorens-countdown/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Striped sun over alpine mountains with the title Val Thorens">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Caprasimo';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/caprasimo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-mono-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'DM Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/dm-mono-latin-500-normal.woff2) format('woff2')}
 :root{
   /* layout: one poster column. Striped-sun hero, then a dark lodge panel with the countdown, a chairlift progress line and a trip ticket. */
   --night:#2a1710; --cream:#f6e9cc; --mustard:#f2c14e; --orange:#d9582b; --rust:#a63d1f; --pine:#1f5a52;
@@ -245,5 +267,6 @@ body{background:var(--night);color:var(--cream);font:400 15px/1.5 var(--body);-w
   document.addEventListener('visibilitychange', tick);
 })();
 </script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>

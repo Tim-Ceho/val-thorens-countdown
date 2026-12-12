@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<mask id="m"><rect width="512" height="512" fill="#fff"/>
+<rect y="250" width="512" height="6" fill="#000"/><rect y="272" width="512" height="8" fill="#000"/>
+<rect y="296" width="512" height="10" fill="#000"/><rect y="322" width="512" height="12" fill="#000"/></mask>
+<path id="pine" d="M8 0 L14 10 H10.5 L16 20 H9.5 V26 H6.5 V20 H0 L5.5 10 H2 Z"/>
+</defs>
+<rect width="512" height="190" fill="#f2c14e"/>
+<rect y="190" width="512" height="110" fill="#ec9a3c"/>
+<rect y="300" width="512" height="212" fill="#d9582b"/>
+<circle cx="256" cy="222" r="165" fill="#fbe9b7" opacity=".14"/>
+<circle cx="256" cy="222" r="140" fill="#fbe9b7" opacity=".2"/>
+<circle cx="256" cy="222" r="115" fill="#fbe9b7" mask="url(#m)"/>
+<polygon fill="#8a3324" points="0,512 0,372 64,336 116,368 178,300 232,372 290,318 350,380 412,330 460,372 512,350 512,512"/>
+<g fill="#f6e9cc">
+<polygon points="64,336 79.6,345.6 73,343 67,350 61,343 53,349 44.8,346.8"/>
+<polygon points="178,300 194.2,321.6 187,316 181,327 174,317 166,326 157.6,320.4"/>
+<polygon points="290,318 308,336.6 301,332 295,342 287,332 279,341 272.6,334.2"/>
+<polygon points="412,330 426.4,342.6 420,339 415,347 409,339 402,346 393.4,345"/>
+</g>
+<polygon fill="#1f5a52" points="0,512 0,430 70,408 150,444 230,400 310,446 380,416 450,448 512,420 512,512"/>
+<polygon fill="#f6e9cc" points="230,400 254,413.8 246,411 240,420 229,411 219,419 206,413.2"/>
+<g fill="#2a1710">
+<polygon points="0,512 0,462 110,452 250,470 380,456 512,468 512,512"/>
+<use href="#pine" transform="translate(40 405) scale(2.2)"/>
+<use href="#pine" transform="translate(80 415) scale(1.6)"/>
+<use href="#pine" transform="translate(330 430) scale(1.3)"/>
+<use href="#pine" transform="translate(420 399) scale(2.4)"/>
+<use href="#pine" transform="translate(455 417) scale(1.7)"/>
+</g>
+</svg>
