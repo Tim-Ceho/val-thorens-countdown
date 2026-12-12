@@ -158,7 +158,10 @@ body{background:var(--night);color:var(--cream);font:400 15px/1.5 var(--body);-w
 .wake{appearance:none;flex:none;border:2px solid var(--mustard);background:transparent;color:var(--mustard);padding:10px 16px;border-radius:99px;font:500 .8rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .wake:hover{background:var(--mustard);color:var(--night)}
 .wake:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
-.wake-msg{margin:0;flex:1 1 170px;min-height:2.7em;font-size:.82rem;color:rgba(246,233,204,.8)}
+.wake-out{flex:1 1 170px}
+.wake-msg{margin:0;min-height:2.7em;font-size:.82rem;color:rgba(246,233,204,.8)}
+.wake-total{margin:6px 0 0;font-size:.82rem;color:var(--mustard)}
+.wake-total[hidden]{display:none}
 </style>
 <section class="old" aria-label="The original countdown">
   <p class="eyebrow">The original countdown</p>
@@ -174,7 +177,10 @@ body{background:var(--night);color:var(--cream);font:400 15px/1.5 var(--body);-w
   </div>
   <div class="old-act">
     <button class="wake" id="wake" type="button">Wake him up</button>
-    <p class="wake-msg" id="wakeMsg" role="status" aria-live="polite">Attempts: 0</p>
+    <div class="wake-out">
+      <p class="wake-msg" id="wakeMsg" role="status" aria-live="polite">Attempts: 0</p>
+      <p class="wake-total" id="wakeTotal" hidden></p>
+    </div>
   </div>
 </section>
 
@@ -311,14 +317,61 @@ body{background:var(--night);color:var(--cream);font:400 15px/1.5 var(--body);-w
   setTimeout(function () { ready = true; tick(); }, 250);
   setInterval(tick, 250);
   document.addEventListener('visibilitychange', tick);
-  var wakeLines = ['Nothing.', 'He rolled over.', 'Tried \u201cthe lifts are open\u201d. Nothing.', 'Tried \u201cfree beer\u201d. Barely moved.', 'Still asleep.', 'Leave him. Wake him in Val Thorens.'];
-  var wakes = 0;
+  var wakeFirst = ['Nothing.', 'He rolled over.', 'Tried “the lifts are open”. Nothing.'];
+  var wakePool = [
+    'Tried “free beer”. Barely moved.',
+    'Tried “we’re leaving without you”. He smiled.',
+    'Hood tightened.',
+    'Pillow adjusted. Still out.',
+    'Tried “breakfast is ready”. One eye almost opened.',
+    'Tried “fresh powder”. He is dreaming about it.',
+    'Tried shouting. The hood absorbed it.',
+    'Tried “your turn to drive”. Instantly more asleep.',
+    'Tried “pizza”. A pause. Then more sleep.',
+    'Tried “you’re buying the round”. Deeper sleep.',
+    'Arms still crossed. Fortress mode.',
+    'Reminded him departure is 06:00. He heard nothing.',
+    'Zzz.',
+    'Still asleep.',
+    'Tried “last run of the day”. He has not skied yet.',
+    'Leave him. Wake him in Val Thorens.',
+    'Tried a gentle poke. The hoodie won.',
+    'He mumbled something. Probably “five more minutes”.'
+  ];
+  var wakeMilestones = { 10: 'That is 10 tries. He is a professional.', 25: '25 tries. At this point it is a hobby.', 50: '50 tries. He will remember this.', 100: '100 tries. Nobody has ever slept better.' };
+  var lastPick = -1;
+  function wakeLine(n) {
+    if (wakeMilestones[n]) return wakeMilestones[n];
+    if (n <= wakeFirst.length) return wakeFirst[n - 1];
+    var i;
+    do { i = Math.floor(Math.random() * wakePool.length); } while (i === lastPick);
+    lastPick = i;
+    return wakePool[i];
+  }
+  var wakes = 0, total = null;
+  var COUNTER = 'https://abacus.jasoncameron.dev/', NS = 'val-thorens-boys-2027', KEY = 'wake-attempts';
+  var totalEl = $('wakeTotal');
+  function showTotal() {
+    if (total === null) { totalEl.hidden = true; return; }
+    totalEl.textContent = total === 0 ? 'Nobody has tried yet. Be the first.' : 'Tried by everyone: ' + total + (total === 1 ? ' time.' : ' times.') + ' He has not moved.';
+    totalEl.hidden = false;
+  }
+  function counter(action) {
+    return fetch(COUNTER + action + '/' + NS + '/' + KEY).then(function (r) {
+      if (r.ok) return r.json();
+      if (r.status === 404) return { value: 0 };
+      throw new Error('counter ' + r.status);
+    });
+  }
+  counter('get').then(function (j) { total = Number(j.value) || 0; showTotal(); }).catch(function () {});
   $('wake').addEventListener('click', function () {
-    var line = wakeLines[wakes % wakeLines.length];
     wakes++;
+    var line = wakeLine(wakes);
     $('wakeMsg').textContent = 'Attempt ' + wakes + ': ' + line;
     var pl = $('polaroid');
     pl.classList.remove('shake'); void pl.offsetWidth; pl.classList.add('shake');
+    if (total !== null) { total++; showTotal(); }
+    counter('hit').then(function (j) { var v = Number(j.value); if (v > 0) { total = v; showTotal(); } }).catch(function () {});
   });
 })();
 </script>

@@ -1,4 +1,4 @@
-var CACHE = 'vt-countdown-v2';
+var CACHE = 'vt-countdown-v3';
 var ASSETS = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   'him.jpg', 'him-face.jpg', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/caprasimo-latin-400-normal.woff2', 'fonts/dm-mono-latin-400-normal.woff2', 'fonts/dm-mono-latin-500-normal.woff2'];
