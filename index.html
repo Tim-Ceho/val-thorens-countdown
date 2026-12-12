@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Val Thorens countdown</title>
+<meta name="claude:search" content="A live countdown page for a boys' ski trip to Val Thorens, France, leaving 16 January 2027 at 06:00. It shows days, hours, minutes and seconds ticking down, a chairlift cabin that climbs as departure gets closer, and a trip ticket with resort facts. Retro ski-lodge poster look with a striped sun and layered mountains. Also known as a ski holiday timer or trip countdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one poster column. Striped-sun hero, then a dark lodge panel with the countdown, a chairlift progress line and a trip ticket. */
+  --night:#2a1710; --cream:#f6e9cc; --mustard:#f2c14e; --orange:#d9582b; --rust:#a63d1f; --pine:#1f5a52;
+  --display:'Caprasimo','Cooper Black',Georgia,serif;
+  --body:'DM Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--night);color:var(--cream);font:400 15px/1.5 var(--body);-webkit-text-size-adjust:100%}
+.poster{max-width:560px;margin:0 auto;background:var(--night)}
+@media (min-width:600px){.poster{margin:28px auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--cream)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="poster">
+
+<style>
+.hero{background:linear-gradient(var(--mustard) 0 38%,#ec9a3c 38% 63%,var(--orange) 63% 100%);color:var(--night);padding-top:24px}
+.hero header{padding:0 20px 14px}
+.kicker{margin:0 0 6px;font:500 .74rem/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase}
+.hero h1{margin:0;font:400 clamp(2.6rem,13vw,4.6rem)/.95 var(--display);color:var(--night);text-shadow:3px 3px 0 var(--cream);text-wrap:balance}
+.sub{margin:10px 0 0;font:500 .85rem/1.2 var(--body);letter-spacing:.04em}
+.scene{position:relative}
+.scene svg{display:block;width:100%;height:auto;margin-bottom:-1px}
+.badge{position:absolute;top:2px;right:14px;width:74px;height:74px;border-radius:50%;background:var(--night);color:var(--mustard);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(8deg);box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--night)}
+.badge b{font:400 1.25rem/1 var(--display)}
+.badge span{margin-top:3px;font:500 .55rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+</style>
+<section class="hero">
+  <header>
+    <p class="kicker">Boys' ski trip &middot; 2027</p>
+    <h1>Val Thorens</h1>
+    <p class="sub">Les 3 Vall&eacute;es, France</p>
+  </header>
+  <div class="scene">
+    <div class="badge" aria-label="Sleeping altitude 2,400 metres"><b>2,400</b><span>metres</span></div>
+    <svg viewBox="0 0 400 190" role="img" aria-label="Striped sun setting behind layered alpine mountains and pine trees">
+      <defs>
+        <mask id="sunmask">
+          <rect width="400" height="190" fill="#fff"/>
+          <rect y="66" width="400" height="3" fill="#000"/>
+          <rect y="77" width="400" height="4" fill="#000"/>
+          <rect y="89" width="400" height="5" fill="#000"/>
+          <rect y="102" width="400" height="6" fill="#000"/>
+        </mask>
+        <path id="pine" d="M8 0 L14 10 H10.5 L16 20 H9.5 V26 H6.5 V20 H0 L5.5 10 H2 Z"/>
+      </defs>
+      <circle cx="200" cy="62" r="80" fill="#fbe9b7" opacity=".14"/>
+      <circle cx="200" cy="62" r="65" fill="#fbe9b7" opacity=".2"/>
+      <circle cx="200" cy="62" r="50" fill="#fbe9b7" mask="url(#sunmask)"/>
+      <polygon fill="#8a3324" points="0,190 0,120 50,92 90,118 140,70 190,122 235,86 290,128 335,88 400,126 400,190"/>
+      <g fill="#f6e9cc">
+        <polygon points="50,92 64,101.1 58,99 52,105 46,99 40,104 32.5,101.8"/>
+        <polygon points="140,70 157.5,87.8 150,84 144,92 136,85 129,91 122.5,86.8"/>
+        <polygon points="235,86 254.3,100.7 247,97 241,104 233,98 226,104 219.3,98.6"/>
+        <polygon points="335,88 358.8,101.3 351,98 345,105 337,99 328,105 319.3,102"/>
+      </g>
+      <polygon fill="#1f5a52" points="0,190 0,150 40,138 85,158 150,124 215,160 270,134 330,162 370,142 400,150 400,190"/>
+      <g fill="#f6e9cc">
+        <polygon points="150,124 169.5,135.8 162,133 156,140 148,133 140,139 130.5,134.2"/>
+        <polygon points="270,134 288,142.4 281,140 275,146 268,140 261,146 253.5,141.8"/>
+      </g>
+      <g fill="#2a1710">
+        <polygon points="0,190 0,168 60,160 140,172 220,164 300,174 400,162 400,190"/>
+        <use href="#pine" transform="translate(18 138) scale(1.1)"/>
+        <use href="#pine" transform="translate(36 144) scale(.8)"/>
+        <use href="#pine" transform="translate(160 154) scale(.7)"/>
+        <use href="#pine" transform="translate(175 147) scale(.9)"/>
+        <use href="#pine" transform="translate(330 146)"/>
+        <use href="#pine" transform="translate(350 136) scale(1.3)"/>
+        <use href="#pine" transform="translate(372 144) scale(.9)"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<style>
+.panel{padding:6px 20px 40px;background:repeating-linear-gradient(90deg,transparent 0 74px,rgba(0,0,0,.2) 74px 76px),var(--night)}
+.eyebrow{margin:0 0 8px;font:500 .72rem/1.2 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mustard)}
+.days{display:flex;align-items:baseline;gap:14px}
+.days .num{font:400 clamp(6.5rem,32vw,10rem)/.85 var(--display);color:var(--mustard)}
+.days .unit{font:400 clamp(1.6rem,7vw,2.4rem)/1 var(--display);color:var(--cream)}
+.dg{display:inline-block;width:.64em;text-align:center}
+.days .dg{width:auto}
+.hms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.tile{background:var(--cream);color:var(--night);border-radius:12px;padding:12px 6px 10px;text-align:center;outline:2px dashed rgba(42,23,16,.28);outline-offset:-6px}
+.tile .num{display:block;font:400 clamp(2.4rem,11vw,3.4rem)/1 var(--display);white-space:nowrap}
+.tile .lab{display:block;margin-top:6px;font:500 .68rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.tile.live{background:var(--mustard)}
+.tile.live .lab{color:var(--night)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:20px}
+.chip{margin:0;padding:7px 14px;border:2px solid var(--mustard);border-radius:99px;color:var(--mustard);font:500 .78rem/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.chip[hidden]{display:none}
+.msg{margin:0;flex:1 1 200px}
+</style>
+<div class="panel">
+<section id="timer" role="timer" aria-label="Countdown to departure">
+  <p class="eyebrow" id="eyebrow">Time until we leave</p>
+  <div class="days"><span class="num" id="dd"></span><span class="unit">days</span></div>
+  <div class="hms">
+    <div class="tile"><span class="num" id="hh"></span><span class="lab">hours</span></div>
+    <div class="tile"><span class="num" id="mm"></span><span class="lab">minutes</span></div>
+    <div class="tile live"><span class="num" id="ss"></span><span class="lab">seconds</span></div>
+  </div>
+  <div class="meta">
+    <p class="chip" id="sleeps" hidden></p>
+    <p class="msg" id="msg"></p>
+  </div>
+</section>
+
+<style>
+.lift{margin-top:36px}
+.lift svg{display:block;width:100%;height:auto;overflow:visible}
+#cab{transition:transform 1.4s cubic-bezier(.25,.8,.25,1)}
+.lift-lab{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;margin-top:8px;font-size:.72rem;line-height:1.35;color:rgba(246,233,204,.78)}
+.lift-lab b{display:block;color:var(--cream);font-weight:500}
+.lift-lab .mid{text-align:center;color:var(--mustard);align-self:center}
+.lift-lab .end{text-align:right}
+</style>
+<section class="lift" aria-label="Progress to departure">
+  <p class="eyebrow">On the lift up</p>
+  <svg viewBox="0 0 360 90" aria-hidden="true">
+    <polygon points="0,90 0,80 120,72 240,54 360,38 360,90" fill="rgba(246,233,204,.09)"/>
+    <g stroke="#f6e9cc" stroke-width="1.5" stroke-linecap="round" opacity=".7">
+      <line x1="124.2" y1="39.5" x2="124.2" y2="72"/><line x1="119" y1="39.5" x2="129" y2="39.5"/>
+      <line x1="232.5" y1="26.9" x2="232.5" y2="55"/><line x1="227.5" y1="26.9" x2="237.5" y2="26.9"/>
+    </g>
+    <rect x="8" y="50" width="16" height="30" rx="2" fill="#f6e9cc"/>
+    <rect x="336" y="12" width="16" height="30" rx="2" fill="#f6e9cc"/>
+    <line x1="16" y1="52" x2="344" y2="14" stroke="#f6e9cc" stroke-width="1.5" opacity=".9"/>
+    <g id="cab" style="transform:translate(16px,52px)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#f6e9cc" stroke-width="1.5"/>
+      <rect x="-9" y="7" width="18" height="14" rx="3" fill="#f2c14e"/>
+      <rect x="-6" y="10" width="12" height="5" rx="1.5" fill="#2a1710"/>
+      <rect x="-9" y="17.5" width="18" height="2.5" fill="#d9582b"/>
+    </g>
+  </svg>
+  <div class="lift-lab">
+    <span><b>12 Dec</b>Countdown starts</span>
+    <span class="mid" id="pct"></span>
+    <span class="end"><b>16 Jan</b>Val Thorens</span>
+  </div>
+</section>
+
+<style>
+.ticket{margin-top:36px;background:var(--cream);color:var(--night);border-radius:14px;overflow:hidden}
+.ticket-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 18px 14px}
+.ticket-head h2{margin:0;font:400 1.5rem/1.1 var(--display)}
+.ticket-head span{font:500 .75rem/1 var(--body);letter-spacing:.18em;color:var(--rust)}
+.perf{position:relative;height:0;margin:0 14px;border-top:2px dashed rgba(42,23,16,.3)}
+.perf::before,.perf::after{content:"";position:absolute;top:-11px;width:20px;height:20px;border-radius:50%;background:var(--night)}
+.perf::before{left:-24px}
+.perf::after{right:-24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0;padding:18px}
+.fields dt{margin:0 0 5px;font:500 .66rem/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+.fields dd{margin:0;font:500 .95rem/1.3 var(--body)}
+.fields .wide{grid-column:1/-1}
+.stub{margin:0;padding:11px 18px;background:var(--mustard);font:500 .8rem/1.3 var(--body);letter-spacing:.06em}
+</style>
+<section class="ticket" aria-label="Trip details">
+  <div class="ticket-head"><h2>Boys' ski trip</h2><span>2027</span></div>
+  <div class="perf"></div>
+  <dl class="fields">
+    <div class="wide"><dt>Departs</dt><dd>Sat 16 Jan 2027, 06:00 CET</dd></div>
+    <div><dt>Where</dt><dd>Val Thorens, France</dd></div>
+    <div><dt>We sleep at</dt><dd>2,400 m</dd></div>
+    <div class="wide"><dt>Ski area</dt><dd>Les 3 Vall&eacute;es, about 600 km of linked pistes</dd></div>
+  </dl>
+  <p class="stub">Highest ski resort in Europe.</p>
+</section>
+</div>
+
+</main>
+<script>
+(function () {
+  var DEP = new Date('2027-01-16T06:00:00+01:00').getTime();
+  var START = new Date('2026-12-12T12:00:00+01:00').getTime();
+  var OFF = 3600000, DAY = 86400000;
+  function $(id) { return document.getElementById(id); }
+  var el = { dd: $('dd'), hh: $('hh'), mm: $('mm'), ss: $('ss') };
+  var eyebrow = $('eyebrow'), sleepsEl = $('sleeps'), msgEl = $('msg'), pctEl = $('pct'), cab = $('cab'), timer = $('timer');
+  var last = {}, lastMinute = -1;
+
+  function digits(n) {
+    var s = String(n);
+    if (s.length < 2) s = '0' + s;
+    var out = '';
+    for (var i = 0; i < s.length; i++) out += '<span class="dg">' + s.charAt(i) + '</span>';
+    return out;
+  }
+  function put(key, n) {
+    if (last[key] !== n) { last[key] = n; el[key].innerHTML = digits(n); }
+  }
+  function dayIndex(t) { return Math.floor((t + OFF) / DAY); }
+  function message(left, d) {
+    if (!left) return "We're off. Val Thorens is waiting.";
+    if (d >= 30) return 'Over a month to go.';
+    if (d >= 8) return 'Under a month. Time for the packing list.';
+    if (d >= 2) return 'Final week. Wax the skis, check the passes.';
+    return 'Bags by the door. Set the alarm.';
+  }
+  function setCabin(f) {
+    var x = 16 + 328 * f, y = 52 - 38 * f;
+    cab.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  function tick() {
+    var now = Date.now(), diff = DEP - now, left = diff > 0;
+    var s = Math.floor(Math.abs(diff) / 1000);
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    put('dd', d); put('hh', h); put('mm', m); put('ss', sec);
+    eyebrow.textContent = left ? 'Time until we leave' : 'Time since we left';
+    if (left) {
+      var n = Math.max(0, dayIndex(DEP) - dayIndex(now));
+      sleepsEl.textContent = n === 0 ? 'Departure day' : n + (n === 1 ? ' sleep to go' : ' sleeps to go');
+      sleepsEl.hidden = false;
+    } else {
+      sleepsEl.hidden = true;
+    }
+    msgEl.textContent = message(left, d);
+    var p = Math.min(1, Math.max(0, (now - START) / (DEP - START)));
+    pctEl.textContent = Math.floor(p * 100) + '% of the wait done';
+    if (ready) setCabin(p);
+    if (m !== lastMinute) {
+      lastMinute = m;
+      timer.setAttribute('aria-label', (left ? 'Countdown to departure: ' : 'Time since departure: ') + d + ' days, ' + h + ' hours, ' + m + ' minutes');
+    }
+  }
+  var ready = false;
+  tick();
+  setTimeout(function () { ready = true; tick(); }, 250);
+  setInterval(tick, 250);
+  document.addEventListener('visibilitychange', tick);
+})();
+</script>
+</body>
+</html>
